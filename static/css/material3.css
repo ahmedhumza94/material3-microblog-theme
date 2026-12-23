@@ -437,3 +437,7 @@ pre{background:var(--code-bg)}
   .hero-actions{justify-content:center}
   .hero-categories{justify-content:center;margin-top:1.1rem}
 }
+@media (max-width:380px){
+  .hero{padding:1.25rem 1rem}
+  .hero h1{font-size:2.1rem}
+}
