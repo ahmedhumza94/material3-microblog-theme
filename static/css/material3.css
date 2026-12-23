@@ -306,3 +306,21 @@ pre{background:var(--code-bg)}
 
 /* v1.8.3 — Material SVG tab icons (book for Finished Reading, list for Archive) */
 .bottom-nav .tab-icon{width:1.6rem;height:1.6rem;fill:currentColor}
+
+/* v1.9.0 — Space City skyline in desktop hero; tighter mobile tab bar */
+.hero-art{display:none}
+@media (min-width:901px){
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center}
+  .hero-art{display:block;position:relative;z-index:1;align-self:center}
+}
+.hero-art svg{width:100%;height:auto;display:block}
+.hero-art .skyline-stroke{fill:none;stroke:var(--viewer-text);stroke-width:2.5}
+.hero-art .orbit{fill:none;stroke:var(--md-primary);stroke-width:2;stroke-dasharray:5 7}
+.hero-art .moon{fill:var(--md-primary-container);stroke:var(--md-primary);stroke-width:2}
+.hero-art .windows{fill:var(--heat-3)}
+.hero-art .ground{stroke:var(--heat-3);stroke-width:3}
+.hero-coords{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;color:var(--viewer-muted);text-align:center;margin:.8rem 0 0}
+@media (max-width:820px){
+  .bottom-nav{padding:.25rem .5rem calc(.25rem + env(safe-area-inset-bottom))}
+  .bottom-nav a{padding:.3rem .2rem;gap:.05rem}
+}
