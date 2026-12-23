@@ -2,9 +2,13 @@
 
   <div class="hero-copy">
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Signal brief · {{ .Site.Title }}</p>
-    <h1 id="hero-headline">Building great customer experiences from the
-      <em class="scribble">Space City.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 Q138 -5 297 9 Q196 4 98 15" pathLength="1"/></svg></em>
-    </h1>
+    <h1 id="hero-headline" aria-label="Building great customer experiences from the Space City. Creating websites that are easy to use. Architecting resilient apps and systems."><span class="phrase phrase-enter" aria-hidden="true"><span class="phrase-line">Building great customer experiences</span><em class="scribble"><span class="phrase-emphasis">from the Space City.</span><svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 Q138 -5 297 9 Q196 4 98 15" pathLength="1"/></svg></em></span></h1>
+    <div class="headline-controls" role="group" aria-label="Headline controls" data-playing="true">
+      <button type="button" data-phrase="0" aria-pressed="true" aria-label="Building great customer experiences from the Space City."><span></span></button>
+      <button type="button" data-phrase="1" aria-pressed="false" aria-label="Creating websites that are easy to use."><span></span></button>
+      <button type="button" data-phrase="2" aria-pressed="false" aria-label="Architecting resilient apps and systems."><span></span></button>
+      <button type="button" class="headline-toggle" aria-label="Pause headlines"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    </div>
     <p class="hero-lede">I’m Humza Ahmed — analytical, research, and sales roles brought me to the interface of how people experience technology, with a soft spot for the flexibility of Android. Here I share my life and development interests, with occasional appearances by my sibling’s cats.</p>
     <div class="hero-actions">
       <a class="filled-button" href="#latest">Read the latest</a>
