@@ -387,3 +387,13 @@ pre{background:var(--code-bg)}
 .search-results-scroll::-webkit-scrollbar-track{background:transparent;margin:12px 0}
 .search-results-scroll::-webkit-scrollbar-thumb{background:var(--md-outline-variant);border-radius:999px}
 .search-results-scroll::-webkit-scrollbar-thumb:hover{background:var(--md-outline)}
+
+/* v1.11.4 — animated orbit: dashes flow around the ring, satellite circles it */
+.hero-art .orbit{animation:orbit-dash 2.8s linear infinite}
+@keyframes orbit-dash{to{stroke-dashoffset:-12}}
+.hero-art .orbit-satellite circle{fill:var(--heat-3)}
+.hero-art .orbit-satellite .halo{opacity:.18}
+@media (prefers-reduced-motion:reduce){
+  .hero-art .orbit{animation:none}
+  .hero-art .orbit-satellite{display:none}
+}
