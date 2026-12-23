@@ -419,3 +419,21 @@ pre{background:var(--code-bg)}
 .home-archive{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.5rem 0 1rem}
 .home-count{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--md-on-surface-variant);margin:0}
 .home-archive-button{border-color:var(--md-outline);color:var(--md-primary);text-decoration:none}
+
+/* v1.11.8 — toolkit cards match post cards; centered compact mobile hero actions */
+.toolkit-grid{grid-template-columns:1.55fr 1fr}
+@media (max-width:700px){.toolkit-grid{grid-template-columns:1fr}}
+.toolkit-card{border-radius:28px 10px 28px 10px;padding:1.25rem;box-shadow:var(--shadow)}
+.toolkit-card::before{left:1.25rem;right:1.25rem}
+.toolkit-logos{justify-content:center}
+.toolkit-logo{background:var(--md-surface-container)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toolkit-logo{background:#f3edf7}}
+:root[data-theme="dark"] .toolkit-logo{background:#f3edf7}
+@media (max-width:600px){
+  .hero{margin-top:1rem;padding:1.5rem 1.25rem}
+  .eyebrow{margin-bottom:.8rem}
+  .hero h1{font-size:2.35rem;margin-bottom:1.1rem}
+  .hero-lede{font-size:1rem;line-height:1.55;margin-bottom:1.2rem}
+  .hero-actions{justify-content:center}
+  .hero-categories{justify-content:center;margin-top:1.1rem}
+}
