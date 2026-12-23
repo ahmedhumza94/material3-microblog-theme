@@ -1,0 +1,8 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} · {{ end }}{{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="{{ "css/material3.css" | relURL }}">
+{{ range .Site.Params.plugins_css }}<link rel="stylesheet" href="{{ . }}">{{ end }}
+{{ range $filename := .Site.Params.plugins_html }}{{ partial $filename $ }}{{ end }}

@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <section class="page-card"><h1>{{ .Title }}</h1>{{ .Content }}</section>
+  {{ range .Paginator.Pages }}{{ .Render "summary" }}{{ end }}
+  {{ template "_internal/pagination.html" . }}
+{{ end }}

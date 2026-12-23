@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ $posts := where .Site.RegularPages "Type" "post" }}
+  {{ $paginator := .Paginate $posts }}
+  {{ range $paginator.Pages }}{{ .Render "summary" }}{{ end }}
+  {{ template "_internal/pagination.html" . }}
+{{ end }}

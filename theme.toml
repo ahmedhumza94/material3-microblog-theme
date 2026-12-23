@@ -1,0 +1,9 @@
+name = "Material 3"
+license = "MIT"
+description = "A responsive Material Design 3 theme for Micro.blog"
+homepage = "https://humza.blog"
+tags = ["material", "responsive", "blog", "microblog"]
+features = ["responsive", "dark mode", "cards"]
+min_version = "0.91"
+[author]
+  name = "Humza Ahmed"

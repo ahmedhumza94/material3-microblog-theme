@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="page-card archive">
+  <h1>Archive</h1>
+  {{ range (where .Site.RegularPages "Type" "post").GroupByDate "January 2006" }}
+    <h2>{{ .Key }}</h2>
+    <ul>{{ range .Pages }}<li><a href="{{ .Permalink }}">{{ .Title | default (.Date.Format "Jan 2, 2006") }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time></li>{{ end }}</ul>
+  {{ end }}
+</section>
+{{ end }}

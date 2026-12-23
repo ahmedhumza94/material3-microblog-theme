@@ -1,0 +1,34 @@
+{{ $posts := where .Site.RegularPages "Type" "post" }}
+<section class="hero" aria-labelledby="hero-headline">
+
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Signal brief · {{ .Site.Title }}</p>
+    <h1 id="hero-headline">Building great customer experiences from the
+      <em class="scribble">Space City.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 Q138 -5 297 9 Q196 4 98 15" pathLength="1"/></svg></em>
+    </h1>
+    <p class="hero-lede">I’m Humza Ahmed — analytical, research, and sales roles brought me to the interface of how people experience technology, with a soft spot for the flexibility of Android. Here I share my life and development interests, with occasional appearances by my sibling’s cats.</p>
+    <div class="hero-actions">
+      <a class="filled-button" href="#main">Read the latest</a>
+      <a class="outlined-button" href="{{ "archive/" | relURL }}">Browse the archive</a>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <p class="panel-title">Blog analytics</p>
+    <div class="kpi-row">
+      <div class="kpi"><strong>{{ len $posts }}</strong><span>Posts</span></div>
+      <div class="kpi"><strong>{{ len .Site.Taxonomies.categories }}</strong><span>Topics</span></div>
+      <div class="kpi"><strong>{{ with index $posts 0 }}{{ .Date.Format "Jan ’06" }}{{ end }}</strong><span>Latest</span></div>
+    </div>
+    <div class="cadence" aria-label="Posts by year">
+      {{ range ($posts.GroupByDate "2006").Reverse }}
+      <div class="bar-wrap"><span class="bar" style="height:{{ add 14 (mul (len .Pages) 7) }}px"></span><small>{{ .Key }} · {{ len .Pages }}</small></div>
+      {{ end }}
+    </div>
+    <ol class="method">
+      <li><span>01</span><div><strong>Observe</strong><p>Read the raw signal before reaching for a story.</p></div></li>
+      <li><span>02</span><div><strong>Model</strong><p>Build the smallest explanation that fits.</p></div></li>
+      <li><span>03</span><div><strong>Interpret</strong><p>Report what changed, and what it means.</p></div></li>
+    </ol>
+  </div>
+</section>
