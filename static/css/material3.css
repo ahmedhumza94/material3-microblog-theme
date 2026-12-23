@@ -460,3 +460,23 @@ pre{background:var(--code-bg)}
   .hero-categories{margin-top:.7rem}
   .hero-art svg{max-height:calc(100dvh - 195px)}
 }
+
+/* v1.11.11 — tablet rail: all tabs reachable, expanded rail scrolls to categories */
+@media (min-width:600px) and (max-width:1024px){
+  .rail-nav{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+    scrollbar-color:var(--md-outline-variant) transparent;padding-bottom:1.5rem}
+  .rail-nav>*{flex:none}
+  .rail-nav::-webkit-scrollbar{width:6px}
+  .rail-nav::-webkit-scrollbar-track{background:transparent}
+  .rail-nav::-webkit-scrollbar-thumb{background:var(--md-outline-variant);border-radius:999px}
+  .rail-categories{padding-bottom:.5rem}
+}
+@media (min-width:600px) and (max-width:1024px) and (max-height:700px){
+  .rail-nav{gap:.15rem;padding-top:.6rem}
+  .rail-toggle{width:40px;height:40px;margin-bottom:.3rem}
+  .rail-nav .rail-brand{margin-bottom:.5rem}
+  .rail-nav>a:not(.rail-brand){padding:.4rem .25rem}
+  html.rail-expanded .rail-nav>a:not(.rail-brand){padding:.55rem 1rem}
+  html.rail-expanded .rail-categories{margin-top:.9rem;padding-top:.8rem}
+}
