@@ -10,6 +10,8 @@
   </div>
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="icon-moon" aria-hidden="true">☾</span><span class="icon-sun" aria-hidden="true">☀</span></button>
   <nav class="top-nav" aria-label="Primary">
-    {{ range .Site.Menus.main }}{{ if ne .Name "Archive" }}<a href="{{ .URL | relLangURL }}">{{ .Name }}</a>{{ end }}{{ end }}
+    {{ range .Site.Menus.main }}{{ if and (ne .Name "Archive") (ne .Name "Finished Reading") (ne .Name "Reading") }}<a href="{{ .URL | relLangURL }}">{{ .Name }}</a>{{ end }}{{ end }}
+    <a href="{{ "archive/" | relURL }}">Archive</a>
+    <a href="{{ "reading/" | relURL }}">Finished Reading</a>
   </nav>
 </header>

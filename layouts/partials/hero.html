@@ -2,6 +2,11 @@
 
   <div class="hero-copy">
     <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Signal brief · {{ .Site.Title }}</p>
+    {{ with .Site.Taxonomies.categories }}
+    <nav class="hero-categories" aria-label="Post categories">
+      {{ range $term, $pages := . }}<a class="hero-chip" href="{{ "/categories/" | relURL }}{{ $term | urlize }}/">{{ $term | title }} <span>{{ len $pages }}</span></a>{{ end }}
+    </nav>
+    {{ end }}
     <h1 id="hero-headline">Building great customer experiences from the
       <em class="scribble">Space City.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 Q138 -5 297 9 Q196 4 98 15" pathLength="1"/></svg></em>
     </h1>

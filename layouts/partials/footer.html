@@ -2,7 +2,8 @@
   <p>© {{ now.Year }} {{ .Site.Title }} · Built with <a href="https://micro.blog">Micro.blog</a></p>
   <nav class="bottom-nav" aria-label="Mobile">
     <a href="{{ .Site.BaseURL }}"><span aria-hidden="true">⌂</span>Home</a>
-    <a href="#site-search-input" class="bottom-search"><span aria-hidden="true">⌕</span>Search</a>
+    <a href="{{ "archive/" | relURL }}"><span aria-hidden="true">▦</span>Archive</a>
+    <a href="{{ "reading/" | relURL }}"><span aria-hidden="true">▤</span>Finished Reading</a>
     <a href="{{ "about/" | relURL }}"><span aria-hidden="true">◉</span>About</a>
   </nav>
 </footer>

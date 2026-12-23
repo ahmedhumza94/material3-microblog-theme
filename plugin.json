@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "title": "Material 3",
   "description": "A responsive Material Design 3 theme for Micro.blog with a dark neuroimaging-styled hero (voxel grid, fMRI colorbar, Pawel Karniej-style hand-drawn SVG headline underline), site search, dark mode toggle, readable long code blocks (wrap/expand controls), syntax highlighting, and light/dark color schemes.",
   "fields": [

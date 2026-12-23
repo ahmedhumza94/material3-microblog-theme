@@ -254,3 +254,13 @@ blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid var(--md-prim
 
 /* v1.6.0 — align post-card color bar with card padding/title */
 .post-card::before{inset:0 auto auto clamp(1.25rem,3vw,2rem);border-radius:0 0 5px 5px}
+
+/* v1.7.0 — category chips under signal brief, Archive/Finished Reading tabs */
+.hero-categories{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+.hero-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border:1px solid rgb(230 237 247/.35);
+  border-radius:999px;color:var(--viewer-text);text-decoration:none;font-family:var(--mono);font-size:.74rem;
+  letter-spacing:.08em;text-transform:uppercase}
+.hero-chip span{color:var(--heat-3);font-weight:700}
+.hero-chip:hover,.hero-chip:focus-visible{background:rgb(230 237 247/.12);border-color:var(--heat-3)}
+.bottom-nav{grid-template-columns:repeat(4,1fr)}
+.bottom-nav a{text-align:center}
