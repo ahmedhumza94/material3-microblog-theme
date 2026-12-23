@@ -3,7 +3,7 @@
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} · {{ end }}{{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("m3-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("m3-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("m3-rail")==="expanded")document.documentElement.classList.add("rail-expanded");}catch(e){}</script>
 <link rel="stylesheet" href="{{ "css/material3.css" | relURL }}">
 {{ range .Site.Params.plugins_css }}<link rel="stylesheet" href="{{ . }}">{{ end }}
 {{ range $filename := .Site.Params.plugins_html }}{{ partial $filename $ }}{{ end }}
