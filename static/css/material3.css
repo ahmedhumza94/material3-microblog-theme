@@ -303,3 +303,6 @@ pre{background:var(--code-bg)}
 /* v1.8.2 — larger mobile tab bar icons */
 .bottom-nav a{font-size:.8rem;gap:.15rem;padding:.5rem .25rem}
 .bottom-nav a span{font-size:1.6rem;line-height:1.1}
+
+/* v1.8.3 — Material SVG tab icons (book for Finished Reading, list for Archive) */
+.bottom-nav .tab-icon{width:1.6rem;height:1.6rem;fill:currentColor}
