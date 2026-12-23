@@ -3,7 +3,7 @@
 A responsive Material Design 3 theme/plugin for Micro.blog, previewed with the content from humza.blog.
 
 ## What's included
-- A signature hero that mixes neuroimaging styling (dark viewer-style panel, voxel grid, blue→red fMRI activation colorbar) with an analytics-consultancy panel (KPI cards for posts/topics/latest, a posts-by-year cadence chart, and an Observe → Model → Interpret method strip). The KPI numbers are computed from your real blog, not placeholders
+- A signature hero that mixes neuroimaging styling (dark viewer-style panel, voxel grid, blue→red fMRI activation colorbar) and a search box in the top app bar that filters your posts from the blog's JSON feed as you type
 - A Pawel Karniej-style hero headline: the emphasized phrase sits on its own italic serif line with a thin hand-drawn SVG scribble under it — a single currentColor stroke that curves and doubles back, drawing itself in on load (respects reduced-motion)
 - Material 3 tonal color tokens for light and dark mode (follows the visitor's system setting)
 - Sticky top app bar on larger screens, bottom navigation bar on phones
@@ -21,4 +21,3 @@ A responsive Material Design 3 theme/plugin for Micro.blog, previewed with the c
 - Colors live at the top of `static/css/material3.css` as `--md-*` tokens. Change `--md-primary` and the container colors to re-seed the palette.
 - Corner shapes are `--radius-xl/lg/md`.
 - The hero headline and method strip live in `layouts/partials/hero.html` — edit the words there; the underline is the inline SVG inside the `<em class="scribble">` element
-- The profile card uses your site title and description from Micro.blog settings.

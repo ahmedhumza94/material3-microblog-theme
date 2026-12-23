@@ -2,9 +2,10 @@
   <p>© {{ now.Year }} {{ .Site.Title }} · Built with <a href="https://micro.blog">Micro.blog</a></p>
   <nav class="bottom-nav" aria-label="Mobile">
     <a href="{{ .Site.BaseURL }}"><span aria-hidden="true">⌂</span>Home</a>
-    <a href="{{ "archive/" | relURL }}"><span aria-hidden="true">▦</span>Archive</a>
-    <a href="{{ "feed.xml" | relURL }}"><span aria-hidden="true">◎</span>Feed</a>
+    <a href="#site-search-input" class="bottom-search"><span aria-hidden="true">⌕</span>Search</a>
+    <a href="{{ "about/" | relURL }}"><span aria-hidden="true">◉</span>About</a>
   </nav>
 </footer>
 <script src="{{ "js/syntax-highlight.js" | relURL }}" defer></script>
+<script src="{{ "js/search.js" | relURL }}" defer></script>
 {{ range .Site.Params.plugins_js }}<script src="{{ . }}"></script>{{ end }}

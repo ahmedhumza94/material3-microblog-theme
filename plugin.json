@@ -1,7 +1,7 @@
 {
-  "version": "1.3.3",
+  "version": "1.4.0",
   "title": "Material 3",
-  "description": "A responsive Material Design 3 theme for Micro.blog with a dark neuroimaging-styled hero (voxel grid, fMRI colorbar, Pawel Karniej-style hand-drawn SVG headline underline), analytics-consultancy KPI and method panels, syntax highlighting, and light/dark color schemes.",
+  "description": "A responsive Material Design 3 theme for Micro.blog with a dark neuroimaging-styled hero (voxel grid, fMRI colorbar, Pawel Karniej-style hand-drawn SVG headline underline), site search over the JSON feed, syntax highlighting, and light/dark color schemes.",
   "fields": [
     {
       "field": "params.material3_seed",

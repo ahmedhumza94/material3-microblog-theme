@@ -6,15 +6,6 @@
   {{ partial "header.html" . }}
   {{ if .IsHome }}{{ partial "hero.html" . }}{{ end }}
   <div class="shell">
-    <aside class="profile-card" aria-label="About">
-      <div class="avatar" aria-hidden="true">{{ substr .Site.Title 0 1 }}</div>
-      <p class="profile-name">{{ .Site.Title }}</p>
-      {{ with .Site.Params.description }}<p>{{ . }}</p>{{ end }}
-      <div class="chip-row">
-        <a class="chip" href="{{ "archive/" | relURL }}">Archive</a>
-        <a class="chip" href="{{ "feed.xml" | relURL }}">RSS</a>
-      </div>
-    </aside>
     <main id="main" class="feed">{{ block "main" . }}{{ end }}</main>
   </div>
   {{ partial "footer.html" . }}
