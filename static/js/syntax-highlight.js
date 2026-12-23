@@ -116,8 +116,11 @@
       var code = pre.querySelector("code") || pre;
       var text = code.textContent.replace(/\n$/, "");
       var lang = detectLanguage(code, text);
-      var alreadyHighlighted = code.querySelector("span"); // Hugo/Chroma output
-      if (!alreadyHighlighted) code.innerHTML = highlight(text, lang);
+      // Always re-highlight with our palette: Hugo/Chroma inline styles
+      // (e.g. Monokai) would otherwise force a dark background in light mode.
+      pre.removeAttribute("style");
+      if (code !== pre) code.removeAttribute("style");
+      code.innerHTML = highlight(text, lang);
       pre.classList.add("code-pre");
 
       var wrapper = document.createElement("div");

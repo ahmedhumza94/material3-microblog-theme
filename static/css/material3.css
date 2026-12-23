@@ -296,3 +296,6 @@ blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid var(--md-prim
 :root[data-theme="light"] .hero-chip:hover,:root[data-theme="light"] .hero-chip:focus-visible{background:rgb(103 80 164/.1);border-color:#1e7a46}
 :root[data-theme="light"] .outlined-button{border-color:rgb(29 27 32/.4)}
 pre{background:var(--code-bg)}
+
+/* v1.8.1 — defeat Chroma inline dark background */
+.code-block pre,.code-block .highlight,.code-block .chroma{background:transparent!important}
