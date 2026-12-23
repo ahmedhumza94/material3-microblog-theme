@@ -388,3 +388,17 @@ pre{background:var(--code-bg)}
 .search-results-scroll::-webkit-scrollbar-thumb{background:var(--md-outline-variant);border-radius:999px}
 .search-results-scroll::-webkit-scrollbar-thumb:hover{background:var(--md-outline)}
 
+
+/* v1.11.6 — Finished Reading: Material book cards */
+.bookshelf-eyebrow{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--heat-3);margin:0 0 .6rem}
+.bookshelf-grid,section:has(>.bookshelf_book){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1rem;margin-top:1.5rem}
+.bookshelf_book{position:relative;overflow:hidden;clear:none!important;margin:0;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);border-radius:20px;padding:1.4rem 1.25rem 1.25rem;display:flex;gap:1rem;align-items:center;transition:transform .18s ease,box-shadow .18s ease}
+.bookshelf_book::before{content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--heat-1),var(--heat-2),var(--heat-3),var(--heat-4))}
+.bookshelf_book:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgb(0 0 0/.16)}
+.bookshelf_book>a{flex:0 0 72px;line-height:0;border-radius:8px;overflow:hidden}
+.bookshelf_book img{display:block;width:72px;height:104px;max-width:none!important;object-fit:cover;border-radius:8px;padding:0!important;margin:0!important;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.bookshelf-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0}
+.bookshelf_title{display:block;font-size:1.15rem;font-weight:650;line-height:1.25;color:var(--md-on-surface)}
+.bookshelf_author{display:block;color:var(--md-on-surface-variant);font-size:.95rem}
+.bookshelf-chip{margin-top:.45rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--md-on-surface-variant);border:1px solid var(--md-outline-variant);border-radius:999px;padding:.28rem .65rem}
+@media (prefers-reduced-motion:reduce){.bookshelf_book{transition:none}.bookshelf_book:hover{transform:none}}
