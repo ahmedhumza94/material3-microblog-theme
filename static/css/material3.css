@@ -376,3 +376,6 @@ pre{background:var(--code-bg)}
 @media (max-width:1024px){
   .search-results,html.rail-expanded .search-results{position:absolute;top:calc(100% + .5rem);left:0;right:0;width:100%}
 }
+
+/* v1.11.2 — uniform corner radius on search results */
+.search-results{border-radius:20px}
