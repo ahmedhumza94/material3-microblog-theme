@@ -146,8 +146,54 @@
           ta.remove(); done();
         }
       });
+      var actions = document.createElement("span");
+      actions.className = "code-actions";
+
+      var wrapBtn = document.createElement("button");
+      wrapBtn.type = "button";
+      wrapBtn.className = "copy-button wrap-button";
+      function syncWrap() {
+        var on = wrapper.classList.contains("wrap");
+        wrapBtn.textContent = on ? "Wrap on" : "Wrap";
+        wrapBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      try {
+        if (localStorage.getItem("m3-code-wrap") === "1") wrapper.classList.add("wrap");
+      } catch (e) {}
+      syncWrap();
+      wrapBtn.addEventListener("click", function () {
+        var on = wrapper.classList.toggle("wrap");
+        try { localStorage.setItem("m3-code-wrap", on ? "1" : "0"); } catch (e) {}
+        document.querySelectorAll(".code-block").forEach(function (b) {
+          b.classList.toggle("wrap", on);
+          var wb = b.querySelector(".wrap-button");
+          if (wb) {
+            wb.textContent = on ? "Wrap on" : "Wrap";
+            wb.setAttribute("aria-pressed", on ? "true" : "false");
+          }
+        });
+      });
+      actions.appendChild(wrapBtn);
+
+      var lineCount = text.split("\n").length;
+      if (lineCount > 24) {
+        wrapper.classList.add("collapsed");
+        var expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "copy-button expand-button";
+        expandBtn.textContent = "Expand (" + lineCount + " lines)";
+        expandBtn.setAttribute("aria-expanded", "false");
+        expandBtn.addEventListener("click", function () {
+          var collapsed = wrapper.classList.toggle("collapsed");
+          expandBtn.textContent = collapsed ? "Expand (" + lineCount + " lines)" : "Collapse";
+          expandBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        });
+        actions.appendChild(expandBtn);
+      }
+
+      actions.appendChild(button);
       toolbar.appendChild(label);
-      toolbar.appendChild(button);
+      toolbar.appendChild(actions);
       pre.parentNode.insertBefore(wrapper, pre);
       wrapper.appendChild(toolbar);
       wrapper.appendChild(pre);

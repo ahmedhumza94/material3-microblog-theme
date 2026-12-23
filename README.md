@@ -3,7 +3,7 @@
 A responsive Material Design 3 theme/plugin for Micro.blog, previewed with the content from humza.blog.
 
 ## What's included
-- A signature hero that mixes neuroimaging styling (dark viewer-style panel, voxel grid, blue→red fMRI activation colorbar) and a search box in the top app bar that filters your posts from the blog's JSON feed as you type
+- A signature hero that mixes neuroimaging styling (dark viewer-style panel, voxel grid, blue→red fMRI activation colorbar) and a search box and dark mode toggle in the top app bar; search filters your posts from the blog's JSON feed as you type, and the toggle remembers each visitor's light/dark choice
 - A Pawel Karniej-style hero headline: the emphasized phrase sits on its own italic serif line with a thin hand-drawn SVG scribble under it — a single currentColor stroke that curves and doubles back, drawing itself in on load (respects reduced-motion)
 - Material 3 tonal color tokens for light and dark mode (follows the visitor's system setting)
 - Sticky top app bar on larger screens, bottom navigation bar on phones
