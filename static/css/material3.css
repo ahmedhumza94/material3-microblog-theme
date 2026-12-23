@@ -324,3 +324,24 @@ pre{background:var(--code-bg)}
   .bottom-nav{padding:.25rem .5rem calc(.25rem + env(safe-area-inset-bottom))}
   .bottom-nav a{padding:.3rem .2rem;gap:.05rem}
 }
+
+/* v1.10.0 — navigation rail for tablets (600–1024px), full-width content, skyline included */
+.rail-nav{display:none}
+@media (min-width:600px) and (max-width:1024px){
+  body{padding-left:92px}
+  .rail-nav{position:fixed;left:0;top:0;bottom:0;width:92px;z-index:11;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem .5rem;background:var(--md-surface-container);border-right:1px solid var(--md-outline-variant)}
+  .rail-nav .rail-brand{width:auto;padding:0;margin-bottom:1.1rem}
+  .rail-nav a{display:grid;justify-items:center;gap:.15rem;width:76px;padding:.55rem .25rem;border-radius:20px;color:var(--md-on-surface-variant);text-decoration:none;font-size:.78rem;font-weight:600;text-align:center;line-height:1.15}
+  .rail-nav a:hover,.rail-nav a:focus-visible{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+  .rail-nav .tab-icon{width:1.6rem;height:1.6rem;fill:currentColor}
+  .bottom-nav{display:none}
+  .top-nav{display:none}
+  .brand{display:none}
+  .shell,.hero,.site-footer{width:calc(100% - 2rem)}
+  .site-footer{margin-bottom:2rem}
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(210px,.9fr);align-items:center;gap:1.25rem;padding:clamp(1.5rem,3.5vw,2.5rem)}
+  .hero-art{display:block;position:relative;z-index:1;align-self:center}
+  .hero h1{font-size:clamp(1.85rem,4.6vw,3.1rem)}
+  .hero-coords{font-size:.68rem}
+  .search-results{left:calc(92px + 1rem)}
+}
