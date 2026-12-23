@@ -370,3 +370,9 @@ pre{background:var(--code-bg)}
 @media (prefers-reduced-motion:reduce){
   .rail-nav,body{transition:none}
 }
+
+/* v1.11.1 — search results match search box width in every layout */
+.search-results{position:absolute;top:calc(100% + .5rem);left:0;right:0;width:100%}
+@media (max-width:1024px){
+  .search-results,html.rail-expanded .search-results{position:absolute;top:calc(100% + .5rem);left:0;right:0;width:100%}
+}
