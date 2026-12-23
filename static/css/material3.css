@@ -264,3 +264,35 @@ blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid var(--md-prim
 .hero-chip:hover,.hero-chip:focus-visible{background:rgb(230 237 247/.12);border-color:var(--heat-3)}
 .bottom-nav{grid-template-columns:repeat(4,1fr)}
 .bottom-nav a{text-align:center}
+
+/* v1.8.0 — categories under hero buttons; light hero + code in light mode */
+.hero-categories{margin:1.4rem 0 0}
+:root{--code-bg:var(--md-surface-container-high);--code-toolbar-bg:var(--md-surface-container)}
+.code-block{background:var(--code-bg)}
+.code-toolbar{background:var(--code-toolbar-bg)}
+.code-block.collapsed::after{background:linear-gradient(transparent,var(--code-bg))}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--code-bg:#faf6ff;--code-toolbar-bg:#efe7f7}
+  :root:not([data-theme="dark"]) .hero{
+    --viewer-bg:#f3edf7; --viewer-line:rgb(103 80 164/.14);
+    --viewer-text:#1d1b20; --viewer-muted:#49454f;
+    box-shadow:0 18px 48px rgb(103 80 164/.14);
+  }
+  :root:not([data-theme="dark"]) .eyebrow{color:#1e7a46}
+  :root:not([data-theme="dark"]) .hero-chip{border-color:rgb(29 27 32/.3)}
+  :root:not([data-theme="dark"]) .hero-chip span{color:#1e7a46}
+  :root:not([data-theme="dark"]) .hero-chip:hover,:root:not([data-theme="dark"]) .hero-chip:focus-visible{background:rgb(103 80 164/.1);border-color:#1e7a46}
+  :root:not([data-theme="dark"]) .outlined-button{border-color:rgb(29 27 32/.4)}
+}
+:root[data-theme="light"]{--code-bg:#faf6ff;--code-toolbar-bg:#efe7f7}
+:root[data-theme="light"] .hero{
+  --viewer-bg:#f3edf7; --viewer-line:rgb(103 80 164/.14);
+  --viewer-text:#1d1b20; --viewer-muted:#49454f;
+  box-shadow:0 18px 48px rgb(103 80 164/.14);
+}
+:root[data-theme="light"] .eyebrow{color:#1e7a46}
+:root[data-theme="light"] .hero-chip{border-color:rgb(29 27 32/.3)}
+:root[data-theme="light"] .hero-chip span{color:#1e7a46}
+:root[data-theme="light"] .hero-chip:hover,:root[data-theme="light"] .hero-chip:focus-visible{background:rgb(103 80 164/.1);border-color:#1e7a46}
+:root[data-theme="light"] .outlined-button{border-color:rgb(29 27 32/.4)}
+pre{background:var(--code-bg)}
