@@ -154,21 +154,24 @@
       wrapBtn.className = "copy-button wrap-button";
       function syncWrap() {
         var on = wrapper.classList.contains("wrap");
-        wrapBtn.textContent = on ? "Wrap on" : "Wrap";
+        wrapBtn.textContent = on ? "Wrap on" : "Wrap off";
         wrapBtn.setAttribute("aria-pressed", on ? "true" : "false");
       }
       try {
-        if (localStorage.getItem("m3-code-wrap") === "1") wrapper.classList.add("wrap");
+        var storedWrap = localStorage.getItem("m3-code-wrap-v2");
+        if (storedWrap === "1" || (storedWrap === null && window.matchMedia("(max-width: 820px)").matches)) {
+          wrapper.classList.add("wrap");
+        }
       } catch (e) {}
       syncWrap();
       wrapBtn.addEventListener("click", function () {
         var on = wrapper.classList.toggle("wrap");
-        try { localStorage.setItem("m3-code-wrap", on ? "1" : "0"); } catch (e) {}
+        try { localStorage.setItem("m3-code-wrap-v2", on ? "1" : "0"); } catch (e) {}
         document.querySelectorAll(".code-block").forEach(function (b) {
           b.classList.toggle("wrap", on);
           var wb = b.querySelector(".wrap-button");
           if (wb) {
-            wb.textContent = on ? "Wrap on" : "Wrap";
+            wb.textContent = on ? "Wrap on" : "Wrap off";
             wb.setAttribute("aria-pressed", on ? "true" : "false");
           }
         });
