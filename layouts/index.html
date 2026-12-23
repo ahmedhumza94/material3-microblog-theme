@@ -1,6 +1,11 @@
 {{ define "main" }}
+  {{ partial "toolkit.html" . }}
   {{ $posts := where .Site.RegularPages "Type" "post" }}
-  {{ $paginator := .Paginate $posts }}
-  {{ range $paginator.Pages }}{{ .Render "summary" }}{{ end }}
-  {{ template "_internal/pagination.html" . }}
+  {{ range $i, $post := first 3 $posts }}
+    {{ if eq $i 0 }}<div id="latest" class="latest-anchor">{{ $post.Render "summary" }}</div>{{ else }}{{ $post.Render "summary" }}{{ end }}
+  {{ end }}
+  <div class="home-archive">
+    <p class="home-count">Showing {{ if gt (len $posts) 3 }}3{{ else }}{{ len $posts }}{{ end }} of {{ len $posts }} posts</p>
+    <a class="outlined-button home-archive-button" href="{{ "archive/" | relURL }}">Browse the archive</a>
+  </div>
 {{ end }}

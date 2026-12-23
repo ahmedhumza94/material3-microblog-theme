@@ -402,3 +402,20 @@ pre{background:var(--code-bg)}
 .bookshelf_author{display:block;color:var(--md-on-surface-variant);font-size:.95rem}
 .bookshelf-chip{margin-top:.45rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--md-on-surface-variant);border:1px solid var(--md-outline-variant);border-radius:999px;padding:.28rem .65rem}
 @media (prefers-reduced-motion:reduce){.bookshelf_book{transition:none}.bookshelf_book:hover{transform:none}}
+
+/* v1.11.7 — homepage toolkit, 3 latest posts, latest anchor */
+.toolkit-eyebrow{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--heat-3);margin:0 0 .8rem}
+.toolkit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.toolkit-grid{grid-template-columns:1fr}}
+.toolkit-card{position:relative;overflow:hidden;background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);border-radius:20px;padding:1.4rem 1.25rem 1.25rem}
+.toolkit-card::before{content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--heat-1),var(--heat-2),var(--heat-3),var(--heat-4))}
+.toolkit-card h2{font-size:1.1rem;margin:0 0 1rem;color:var(--md-on-surface)}
+.toolkit-logos{display:flex;flex-wrap:wrap;gap:.6rem}
+.toolkit-logo{margin:0;flex:0 0 88px;min-height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#f3edf7;border:1px solid var(--md-outline-variant);border-radius:16px;padding:.8rem .4rem}
+.toolkit-logo-wide{flex-basis:100px}
+.toolkit-logo img{height:40px;width:auto;max-width:76px;object-fit:contain;border-radius:0}
+.toolkit-name{font-size:.8rem;font-weight:500;color:#1d1b20;text-align:center;line-height:1.2}
+.latest-anchor{scroll-margin-top:96px}
+.home-archive{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:.5rem 0 1rem}
+.home-count{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--md-on-surface-variant);margin:0}
+.home-archive-button{border-color:var(--md-outline);color:var(--md-primary);text-decoration:none}
