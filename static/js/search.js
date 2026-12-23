@@ -2,6 +2,7 @@
 (function () {
   var input = document.getElementById("site-search-input");
   var box = document.getElementById("site-search-results");
+  var scroller = box ? (box.querySelector(".search-results-scroll") || box) : null;
   if (!input || !box) return;
 
   var posts = null;
@@ -43,7 +44,7 @@
     var q = input.value.trim().toLowerCase();
     if (!q) { box.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
     if (!posts) {
-      box.innerHTML = '<p class="search-note">Loading posts…</p>';
+      scroller.innerHTML = '<p class="search-note">Loading posts…</p>';
       box.hidden = false;
       return;
     }
@@ -54,9 +55,9 @@
     }).slice(0, 8);
 
     if (!hits.length) {
-      box.innerHTML = '<p class="search-note">No posts match “' + esc(input.value.trim()) + '”.</p>';
+      scroller.innerHTML = '<p class="search-note">No posts match “' + esc(input.value.trim()) + '”.</p>';
     } else {
-      box.innerHTML = hits.map(function (p) {
+      scroller.innerHTML = hits.map(function (p) {
         var idx = p.text.toLowerCase().indexOf(terms[0]);
         var snippet = idx >= 0
           ? "…" + p.text.slice(Math.max(0, idx - 40), idx + 80).trim() + "…"
