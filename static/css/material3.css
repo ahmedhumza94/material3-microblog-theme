@@ -299,3 +299,7 @@ pre{background:var(--code-bg)}
 
 /* v1.8.1 — defeat Chroma inline dark background */
 .code-block pre,.code-block .highlight,.code-block .chroma{background:transparent!important}
+
+/* v1.8.2 — larger mobile tab bar icons */
+.bottom-nav a{font-size:.8rem;gap:.15rem;padding:.5rem .25rem}
+.bottom-nav a span{font-size:1.6rem;line-height:1.1}
