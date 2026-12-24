@@ -505,3 +505,6 @@ pre{background:var(--code-bg)}
 @media (max-width:600px){
   .headline-controls{margin:-.1rem auto .5rem;justify-content:center}
 }
+
+/* v1.11.14 — database toolkit card */
+.toolkit-card-wide{grid-column:1/-1}
