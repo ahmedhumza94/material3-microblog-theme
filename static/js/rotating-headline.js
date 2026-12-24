@@ -20,10 +20,21 @@
   var PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
   var PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
 
+  // Reserve the tallest phrase's height; CSS bottom-aligns the phrase in it,
+  // so the emphasized line and controls never move between phrases.
   function fitHeight() {
     if (!headline) return;
     var pad = parseFloat(window.getComputedStyle(headline).paddingBottom) || 0;
-    headline.style.height = (phrase.offsetHeight + pad) + "px";
+    headline.style.height = "auto";
+    var max = 0;
+    phrases.forEach(function (p) {
+      lineEl.textContent = p.line;
+      emphasisEl.textContent = p.emphasis;
+      max = Math.max(max, phrase.offsetHeight);
+    });
+    lineEl.textContent = phrases[index].line;
+    emphasisEl.textContent = phrases[index].emphasis;
+    headline.style.height = (max + pad) + "px";
   }
   function render() {
     lineEl.textContent = phrases[index].line;
@@ -93,6 +104,7 @@
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeight);
+  fitHeight();
   render();
   startTimer();
 })();
